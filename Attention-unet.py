@@ -18,11 +18,6 @@ import pandas as pd
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"使用设备: {device}")
 
-# 设置随机种子
-torch.manual_seed(42)
-np.random.seed(42)
-random.seed(42)
-
 # ==============================
 # 1. 数据集定义
 # ==============================
@@ -142,7 +137,7 @@ class AttUNet(nn.Module):
 # ==============================
 # 4. 数据加载
 # ==============================
-dataPath = r'F:\CT\ImageJ\500个样本切片\DATA_100\排序（800挑出500）'
+dataPath = r''
 imageDir = os.path.join(dataPath,'Images')
 maskDir = os.path.join(dataPath,'Masks')
 
@@ -291,3 +286,4 @@ with pd.ExcelWriter('evaluation_metrics.xlsx') as writer:
     pd.DataFrame({'FPR':fpr,'TPR':tpr}).to_excel(writer, sheet_name='ROC Curve', index=False)
 
 print("所有指标已保存到 evaluation_metrics.xlsx")
+
